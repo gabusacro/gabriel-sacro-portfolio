@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { setupDatabase } from '@/lib/setupDatabase'
 import { setupStorage } from '@/lib/setupStorage'
 
@@ -108,18 +109,18 @@ export default function SetupPage() {
         </div>
 
         <div className="mt-6 text-center space-x-4">
-          <a 
+          <Link 
             href="/"
             className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
           >
             Back to Portfolio
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/admin"
             className="inline-block px-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
           >
             Go to Admin
-          </a>
+          </Link>
         </div>
       </div>
     </div>

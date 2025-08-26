@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { supabase } from '@/lib/supabaseClient'
 
 interface ContactSubmission {
@@ -172,12 +173,12 @@ export default function AdminPage() {
         </div>
 
         <div className="mt-8 text-center">
-          <a 
+          <Link 
             href="/"
             className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
           >
             Back to Portfolio
-          </a>
+          </Link>
         </div>
       </div>
     </div>

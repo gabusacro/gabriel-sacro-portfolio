@@ -17,8 +17,6 @@ export default function Contact() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -42,7 +40,7 @@ export default function Contact() {
       if (error) {
         console.error('Error saving to Supabase:', error)
         setSubmitStatus('error')
-        setErrorMessage('Failed to send message. Please try again.')
+
       } else {
         setSubmitStatus('success')
         setFormData({
@@ -53,12 +51,12 @@ export default function Contact() {
           budget: '',
           message: ''
         })
-        setSuccessMessage('Thank you! Your message has been sent successfully.')
+
       }
     } catch (error) {
       console.error('Error submitting form:', error)
       setSubmitStatus('error')
-      setErrorMessage('An unexpected error occurred. Please try again.')
+      
     } finally {
       setIsSubmitting(false)
     }
