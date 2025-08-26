@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { setupDatabase } from '@/lib/setupDatabase'
+import { setupStorage } from '@/lib/setupStorage'
 
 export default function SetupPage() {
   const [status, setStatus] = useState<string>('Initializing...')
@@ -13,14 +14,27 @@ export default function SetupPage() {
         setStatus('Setting up database...')
         setLogs(prev => [...prev, '🚀 Starting database setup...'])
         
-        const result = await setupDatabase()
+        const dbResult = await setupDatabase()
         
-        if (result.success) {
-          setStatus('✅ Database setup completed successfully!')
-          setLogs(prev => [...prev, '🎉 Database setup completed!'])
+        if (dbResult.success) {
+          setLogs(prev => [...prev, '✅ Database setup completed!'])
+          
+          setStatus('Setting up storage...')
+          setLogs(prev => [...prev, '🚀 Starting storage setup...'])
+          
+          const storageResult = await setupStorage()
+          
+          if (storageResult.success) {
+            setStatus('✅ Complete setup finished successfully!')
+            setLogs(prev => [...prev, '🎉 Storage setup completed!'])
+            setLogs(prev => [...prev, '🎉 Complete setup finished!'])
+          } else {
+            setStatus('⚠️ Database OK, Storage failed')
+            setLogs(prev => [...prev, `❌ Storage error: ${storageResult.error}`])
+          }
         } else {
           setStatus('❌ Database setup failed')
-          setLogs(prev => [...prev, `❌ Error: ${result.error}`])
+          setLogs(prev => [...prev, `❌ Database error: ${dbResult.error}`])
         }
       } catch (error) {
         setStatus('❌ Setup failed with error')
@@ -34,7 +48,7 @@ export default function SetupPage() {
   return (
     <div className="min-h-screen bg-gray-900 text-white p-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold mb-8">Portfolio Database Setup</h1>
+        <h1 className="text-3xl font-bold mb-8">Portfolio Complete Setup</h1>
         
         <div className="bg-gray-800 rounded-lg p-6 mb-6">
           <h2 className="text-xl font-semibold mb-4">Status: {status}</h2>
@@ -49,23 +63,62 @@ export default function SetupPage() {
           </div>
         </div>
 
-        <div className="bg-gray-800 rounded-lg p-6">
-          <h2 className="text-xl font-semibold mb-4">What This Setup Does:</h2>
-          <ul className="space-y-2 text-gray-300">
-            <li>✅ Creates project_categories table</li>
-            <li>✅ Creates projects table</li>
-            <li>✅ Inserts default categories (Full-Stack, Frontend, UI/UX)</li>
-            <li>✅ Inserts sample projects</li>
-            <li>✅ Sets up proper relationships and indexes</li>
-          </ul>
+        <div className="grid md:grid-cols-2 gap-6 mb-6">
+          <div className="bg-gray-800 rounded-lg p-6">
+            <h2 className="text-xl font-semibold mb-4">Database Setup:</h2>
+            <ul className="space-y-2 text-gray-300">
+              <li>✅ Project categories table</li>
+              <li>✅ Projects table</li>
+              <li>✅ Contact submissions table</li>
+              <li>✅ Newsletter subscribers table</li>
+              <li>✅ Sample data inserted</li>
+            </ul>
+          </div>
+
+          <div className="bg-gray-800 rounded-lg p-6">
+            <h2 className="text-xl font-semibold mb-4">Storage Setup:</h2>
+            <ul className="space-y-2 text-gray-300">
+              <li>✅ Portfolio assets bucket</li>
+              <li>✅ Profile photos folder</li>
+              <li>✅ Logo folder</li>
+              <li>✅ Projects folder</li>
+              <li>✅ Branding folder</li>
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-6 text-center">
+        <div className="bg-gray-800 rounded-lg p-6 mb-6">
+          <h2 className="text-xl font-semibold mb-4">Next Steps:</h2>
+          <div className="space-y-4 text-gray-300">
+            <div>
+              <h3 className="font-medium text-white">1. Upload Your Photos:</h3>
+              <p className="text-sm">Go to Supabase → Storage → portfolio-assets and upload:</p>
+              <ul className="text-sm ml-4 mt-2 space-y-1">
+                <li>• <strong>profile/your-photo.jpg</strong> - Your profile picture</li>
+                <li>• <strong>logo/your-logo.png</strong> - Your logo</li>
+                <li>• <strong>projects/</strong> - Project screenshots</li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-medium text-white">2. Get Photo URLs:</h3>
+              <p className="text-sm">After uploading, copy the public URLs and tell me so I can update your code.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 text-center space-x-4">
           <a 
             href="/"
             className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
           >
             Back to Portfolio
+          </a>
+          <a 
+            href="/admin"
+            className="inline-block px-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
+          >
+            Go to Admin
           </a>
         </div>
       </div>
