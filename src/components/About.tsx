@@ -39,8 +39,8 @@ export default function About() {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             About Me
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            I'm passionate about creating digital experiences that not only look stunning but also solve real user problems. 
+          <p className="text-xl text-neutral-300 max-w-3xl mx-auto leading-relaxed">
+            I&apos;m passionate about creating digital experiences that not only look stunning but also solve real user problems. 
             Every pixel, every interaction, and every line of code is crafted with purpose.
           </p>
         </motion.div>
@@ -58,7 +58,7 @@ export default function About() {
             >
               <div className="text-4xl mb-4">{value.icon}</div>
               <h3 className="text-xl font-semibold text-white mb-3">{value.title}</h3>
-              <p className="text-gray-300">{value.description}</p>
+              <p className="text-neutral-300">{value.description}</p>
             </motion.div>
           ))}
         </div>
@@ -80,7 +80,7 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="px-4 py-2 bg-gradient-to-r from-purple-600 to-teal-500 text-white rounded-full text-sm font-medium"
+                className="px-4 py-2 bg-gradient-to-r from-blue-600 to-emerald-500 text-white rounded-full text-sm font-medium"
               >
                 {skill}
               </motion.span>

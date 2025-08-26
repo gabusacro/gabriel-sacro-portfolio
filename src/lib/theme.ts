@@ -4,6 +4,19 @@ export const theme = {
       purple: '#7c3aed',
       teal: '#14b8a6',
     },
+    cursorAI: {
+      // ANOTHER DARK EMO GRADIENT Cursor AI website colors - FOREST DARK!
+      deepPurple: '#0f172a', // MIDNIGHT BLUE (left side)
+      magenta: '#1e3a8a', // DARK BLUE (center-left)
+      warmOrange: '#14532d', // FOREST GREEN (middle)
+      brightGreen: '#166534', // DARK GREEN (center-right)
+      blueGreen: '#1e40af', // DEEP BLUE (right side)
+      // Additional dark emo variations
+      purpleVariant: '#581c87', // DARK MAGENTA
+      orangeVariant: '#7c2d12', // DARK BROWN
+      greenVariant: '#064e3b', // DARK TEAL
+      tealVariant: '#0c4a6e', // DARK BLUE-TEAL
+    },
     base: {
       dark: '#0a0a0a', // neutral-900
       white: '#ffffff',

@@ -55,9 +55,9 @@ export default function Services() {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Services I Offer
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-neutral-300 max-w-3xl mx-auto leading-relaxed">
             I provide comprehensive digital solutions to help bring your ideas to life. 
-            From concept to deployment, I'm here to make your vision a reality.
+            From concept to deployment, I&apos;m here to make your vision a reality.
           </p>
         </motion.div>
 
@@ -77,12 +77,12 @@ export default function Services() {
               </div>
 
               {/* Service Title */}
-              <h3 className="text-2xl font-semibold text-white mb-4 group-hover:text-purple-400 transition-colors duration-300">
+              <h3 className="text-2xl font-semibold text-white mb-4 group-hover:text-blue-400 transition-colors duration-300">
                 {service.title}
               </h3>
 
               {/* Service Description */}
-              <p className="text-gray-300 mb-6 leading-relaxed">
+              <p className="text-neutral-300 mb-6 leading-relaxed">
                 {service.description}
               </p>
 
@@ -95,9 +95,9 @@ export default function Services() {
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.2 + featureIndex * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex items-center text-gray-300"
+                    className="flex items-center text-neutral-300"
                   >
-                    <span className="w-2 h-2 bg-teal-500 rounded-full mr-3 flex-shrink-0"></span>
+                    <span className="w-2 h-2 bg-emerald-500 rounded-full mr-3 flex-shrink-0"></span>
                     {feature}
                   </motion.li>
                 ))}
@@ -105,7 +105,7 @@ export default function Services() {
 
               {/* Service CTA */}
               <motion.button
-                className="mt-6 w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-medium rounded-lg hover:from-purple-700 hover:to-purple-800 transition-all duration-300 transform hover:scale-105"
+                className="mt-6 w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300 transform hover:scale-105"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -121,21 +121,21 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mt-16 p-8 bg-gradient-to-r from-purple-600/10 to-teal-600/10 rounded-xl border border-purple-500/20"
+          className="text-center mt-16 p-8 bg-gradient-to-r from-blue-600/10 to-emerald-600/10 rounded-xl border border-blue-500/20"
         >
           <h3 className="text-2xl font-semibold text-white mb-4">
             Ready to Start Your Project?
           </h3>
-          <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-            Let's discuss your project requirements and create something amazing together. 
-            I'm flexible with project scopes and always happy to provide custom solutions.
+          <p className="text-neutral-300 mb-6 max-w-2xl mx-auto">
+            Let&apos;s discuss your project requirements and create something amazing together. 
+            I&apos;m flexible with project scopes and always happy to provide custom solutions.
           </p>
           <motion.button
-            className="px-8 py-4 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-semibold rounded-lg hover:from-teal-600 hover:to-teal-700 transition-all duration-300 transform hover:scale-105"
+            className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold rounded-lg hover:from-emerald-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
-            Let's Talk
+            Let&apos;s Talk
           </motion.button>
         </motion.div>
       </div>
