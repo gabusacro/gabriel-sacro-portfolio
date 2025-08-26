@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ContactFormData } from '@/lib/supabaseClient'
 import { theme } from '@/lib/theme'
+import { supabase } from '@/lib/supabaseClient'
 
 export default function Contact() {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -16,29 +17,48 @@ export default function Contact() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setSubmitStatus('idle')
+    setSubmitStatus('')
 
     try {
-      // For now, just simulate the submission
-      // Later, you'll integrate with Supabase
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
-      // Simulate successful submission
-      setSubmitStatus('success')
-      setFormData({
-        name: '',
-        email: '',
-        message: '',
-        company: '',
-        projectType: '',
-        budget: ''
-      })
-    } catch {
+      // Save to Supabase
+      const { error } = await supabase
+        .from('contact_submissions')
+        .insert([{
+          name: formData.name,
+          email: formData.email,
+          company: formData.company || null,
+          project_type: formData.projectType || null,
+          budget: formData.budget || null,
+          message: formData.message,
+          status: 'new'
+        }])
+
+      if (error) {
+        console.error('Error saving to Supabase:', error)
+        setSubmitStatus('error')
+        setErrorMessage('Failed to send message. Please try again.')
+      } else {
+        setSubmitStatus('success')
+        setFormData({
+          name: '',
+          email: '',
+          company: '',
+          projectType: '',
+          budget: '',
+          message: ''
+        })
+        setSuccessMessage('Thank you! Your message has been sent successfully.')
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
       setSubmitStatus('error')
+      setErrorMessage('An unexpected error occurred. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
