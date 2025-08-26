@@ -5,7 +5,7 @@ export async function setupStorage() {
     console.log('🚀 Setting up portfolio storage...')
 
     // Create portfolio-assets bucket
-    const { data: bucketData, error: bucketError } = await supabase.storage.createBucket('portfolio-assets', {
+    const { error: bucketError } = await supabase.storage.createBucket('portfolio-assets', {
       public: true, // Make files publicly accessible
       allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'], // Allow common image formats
       fileSizeLimit: 5242880, // 5MB limit per file
